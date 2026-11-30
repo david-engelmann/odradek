@@ -32,6 +32,52 @@ suspect quiet-1
   evidence for the entry holds nothing and carries no in-flight marker
 ```
 
+## Run it
+
+Clone the repository, build it, and ask for a quarantine plan for half-1, an entry in the committed example snapshot that has gone quiet but records no owner. One of its three proof rules has nothing to read, so it stays a suspect, and the plan is refused.
+
+```sh
+git clone https://github.com/david-engelmann/odradek.git
+cd odradek
+cargo build --quiet
+./target/debug/odradek plan examples/snapshot.txt half-1
+```
+
+```text
+error: a plan for half-1 is refused, the entry is classified suspect, and a plan is written only for a proven zombie
+```
+
+The refusal goes to the standard error and the exit status is 2. Asked for stale-1 instead, `./target/debug/odradek plan examples/snapshot.txt stale-1` prints the quarantine plan the quickstart below shows.
+
+## Scope and boundaries
+
+| odradek does | odradek does not |
+|---|---|
+| Read the snapshot files and the fixtures directory it is handed | Connect to a live cluster or read any other file |
+| Classify every entry as live, suspect, proven zombie, or settled by three proof rules | List an entry as a zombie when any of its three rules is unmet |
+| Print three evidence lines for every listed entry, one per proof rule | List an entry without the recorded fact behind each verdict |
+| Print a quarantine plan whose every step is reversible, for a proven zombie only | Write a plan for an entry that is live, suspect, settled, or absent |
+| Record a trusted kill call verdict from a recorded fixture on the plan | Approve a plan, escalate it, or treat an advanced plan as approved |
+| Read the outcome of a watch from a later snapshot | Lift, extend, or carry out a quarantine |
+| Refuse a malformed or unreadable input with one error line | Write to any file or print a partial document from a refused input |
+
+## Related repos
+
+These tools sit beside odradek in the same fleet operations group. Each one reads recorded files and works on its own.
+
+- [thirdshift](https://github.com/david-engelmann/thirdshift) runs a stocked backlog of agent tasks through a usage window and writes a morning brief of the run.
+- [cuesheet](https://github.com/david-engelmann/cuesheet) lists the actions an agent harness can take at one recorded decision point, with the evidence for each.
+- [forkdrift](https://github.com/david-engelmann/forkdrift) tells whether two recorded artifacts that state the same interface diverge, and reconciles the divergences over recorded branch states.
+- [muda](https://github.com/david-engelmann/muda) charges reverted diffs, redone tasks, and fix-forwards to the instruction that caused them.
+- [paceghost](https://github.com/david-engelmann/paceghost) reads recorded task runs and field days and prints reports over them.
+- [deadheat](https://github.com/david-engelmann/deadheat) races two attempts at the same task and decides the winner from the recorded results.
+
+## Docs
+
+- [How odradek works](docs/README.md) covers the snapshot format, the three proof rules and the four classifications, the scan, plan, and observation documents, the kill call fixtures, and the exit codes.
+- [examples/](examples/README.md) lists the committed snapshots and fixtures and the output each command prints for them.
+- [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
+
 ## Install
 
 Odradek is a Rust crate that builds from source with cargo.
