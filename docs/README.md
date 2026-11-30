@@ -20,7 +20,7 @@ holds <token>,<token>,... | none
 owner <identifier> | none
 ```
 
-Every entry block carries each field exactly once, in any order after its opening line. Blank lines and lines whose first character that is not a space is `#` are ignored. The token `in-flight` inside a holds list is the in-flight marker. Every time is a whole number of seconds on the snapshot clock, so every age is an integer subtraction and no date parsing stands between the recording and the verdict.
+Every entry block carries each field exactly once, in any order after its opening line. Every line is read with the whitespace around it stripped, and a line that is then empty or starts with `#` is ignored. The token `in-flight` inside a holds list is the in-flight marker. Every time is a whole number of seconds on the snapshot clock, so every age is an integer subtraction and no date parsing stands between the recording and the verdict.
 
 A snapshot that breaks the format is refused with one error line naming the source and the defect. That covers a missing or duplicated header, an entry before the header, an unknown or duplicated or missing field, a duplicated identifier, a signal interval that is not positive, a last signal later than the snapshot time, and an unknown kind or state.
 
