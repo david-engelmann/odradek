@@ -37,10 +37,14 @@ use crate::pyjson::{LoadsError, Value, dumps_canonical, loads, py_value_repr};
 use crate::pytext::{PyStr, py_float_repr, py_repr};
 use crate::scan::Verdict;
 
+/// The lowest confidence at which a kill-call answer is trusted.
 pub const CONFIDENCE_THRESHOLD: f64 = 0.6;
 
+/// The recorded judgment point name, `kill-call`.
 pub const JUDGMENT_POINT: &str = "kill-call";
 
+/// The three recorded kill-call choices, `quarantine`, `watch`, and
+/// `spare`.
 pub const KILL_LABELS: [&str; 3] = ["quarantine", "watch", "spare"];
 const RULE_FIELDS: [&str; 3] = ["signal", "owner", "in-flight"];
 const RULE_OUTCOMES: [&str; 3] = ["satisfied", "contradicted", "unknown"];

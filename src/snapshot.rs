@@ -15,8 +15,12 @@ use crate::bignum::BigNum;
 use crate::errors::{Error, Result};
 use crate::pytext::{PyStr, decimal_value, is_decimal, py_repr};
 
+/// The two recorded entry kinds, `process` and `run`.
 pub const KINDS: [&str; 2] = ["process", "run"];
+/// The two recorded entry states, `running` and `finished`.
 pub const STATES: [&str; 2] = ["running", "finished"];
+/// The seven recorded fields of an entry, in the order a snapshot
+/// writes them.
 pub const FIELDS: [&str; 7] = [
     "kind",
     "starter",
@@ -26,6 +30,7 @@ pub const FIELDS: [&str; 7] = [
     "holds",
     "owner",
 ];
+/// The `holds` token that marks in-flight evidence.
 pub const IN_FLIGHT: &str = "in-flight";
 
 /// The most digit characters a whole number conversion
@@ -41,21 +46,32 @@ pub const WHOLE_DIGIT_LINE: &str = "odradek: a snapshot whole number exceeded it
 /// One recorded entry of a snapshot.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Entry {
+    /// The entry identifier.
     pub id: PyStr,
+    /// The entry kind, `process` or `run`.
     pub kind: PyStr,
+    /// Who started the entry.
     pub starter: PyStr,
+    /// The entry state, `running` or `finished`.
     pub state: PyStr,
+    /// The recorded signal interval.
     pub signal_interval: BigNum,
+    /// The last recorded signal time, when one is present.
     pub last_signal: Option<BigNum>,
+    /// The tokens the entry holds, which may include `IN_FLIGHT`.
     pub holds: Vec<PyStr>,
+    /// The owner reference, when one is recorded.
     pub owner: Option<PyStr>,
 }
 
 /// One recorded cluster snapshot.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Snapshot {
+    /// The recorded source of the snapshot.
     pub source: PyStr,
+    /// The recorded snapshot time.
     pub time: BigNum,
+    /// The recorded entries.
     pub entries: Vec<Entry>,
 }
 
