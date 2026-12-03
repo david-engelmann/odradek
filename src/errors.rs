@@ -12,6 +12,9 @@
 
 use thiserror::Error;
 
+/// The crate's error type. The first four variants are the refusal
+/// classes the Python tool raised, and `Uncaught` is the family the
+/// Python tool never caught.
 #[derive(Debug, Error)]
 pub enum Error {
     /// A recorded cluster snapshot is malformed.

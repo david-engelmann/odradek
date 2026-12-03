@@ -7,15 +7,28 @@ use crate::errors::{Error, Result};
 use crate::pytext::PyStr;
 use crate::snapshot::{Entry, IN_FLIGHT, MAX_WHOLE_DIGITS, Snapshot};
 
+/// The proof-rule outcome when the recorded fact meets the rule.
 pub const SATISFIED: &str = "satisfied";
+/// The proof-rule outcome when the recorded fact goes against the rule.
 pub const CONTRADICTED: &str = "contradicted";
+/// The proof-rule outcome when the snapshot records nothing the rule
+/// can read.
 pub const UNKNOWN: &str = "unknown";
 
+/// The classification of an unfinished entry whose last signal is still
+/// within one signal interval of the snapshot time.
 pub const LIVE: &str = "live";
+/// The classification of an unfinished entry that is not live and whose
+/// three proof rules are not all satisfied.
 pub const SUSPECT: &str = "suspect";
+/// The classification of an unfinished entry that is not live and whose
+/// three proof rules are all satisfied.
 pub const PROVEN: &str = "proven zombie";
+/// The classification of an entry whose recorded state is `finished`.
 pub const SETTLED: &str = "settled";
 
+/// The signal-age proof threshold is the entry's signal interval
+/// multiplied by this value.
 pub const PROOF_MULTIPLE: u32 = 3;
 
 /// The line the port prints when a computed count passes the
@@ -38,7 +51,9 @@ pub fn check_computed(value: &BigNum) -> Result<()> {
 /// fact the outcome rests on.
 #[derive(Clone, Debug, PartialEq)]
 pub struct RuleVerdict {
+    /// One of `SATISFIED`, `CONTRADICTED`, or `UNKNOWN`.
     pub status: &'static str,
+    /// The recorded fact the outcome rests on.
     pub fact: String,
 }
 
@@ -46,10 +61,15 @@ pub struct RuleVerdict {
 /// verdicts.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Verdict<'a> {
+    /// The classified entry.
     pub entry: &'a Entry,
+    /// One of `LIVE`, `SUSPECT`, `PROVEN`, or `SETTLED`.
     pub classification: &'static str,
+    /// The signal-age rule verdict.
     pub signal: RuleVerdict,
+    /// The owner rule verdict.
     pub owner: RuleVerdict,
+    /// The in-flight rule verdict.
     pub in_flight: RuleVerdict,
 }
 

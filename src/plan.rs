@@ -6,6 +6,8 @@ use crate::pytext::PyStr;
 use crate::scan::{PROVEN, Verdict, check_computed, evidence_lines, holds_text};
 use crate::snapshot::{Entry, Snapshot};
 
+/// The watch window on a plan or observation is the entry's signal
+/// interval multiplied by this value.
 pub const OBSERVATION_MULTIPLE: u32 = 10;
 
 /// The two verdict lines a trusted kill call answer records.
