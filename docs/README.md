@@ -114,7 +114,7 @@ The verdict reads the later snapshot's recorded facts alone and never its classi
 |---|---|
 | 0 | the document printed |
 | 2 | a refusal, an input that cannot be read or breaks the format, or a malformed invocation |
-| 1 | a reader ceiling or the digit limit was reached, an argument arrived as a list where a single entry identifier was expected (as in `odradek plan -- examples/snapshot.txt --`, after the snapshot is read), or a document of 8192 bytes or more could not finish printing |
+| 1 | a reader ceiling or the digit limit was reached, an argument arrived as a list where a single path or entry identifier was expected (as in `odradek plan -- examples/snapshot.txt --` or `odradek observe -- examples/snapshot.txt -- stale-1`, after the snapshot named before it is read), or a document of 8192 bytes or more could not finish printing |
 | 120 | a line could not be printed because its output stream was already gone |
 
 Documents print to the standard output and error lines to the standard error. Every command reads only the files it is handed and writes to no file.
