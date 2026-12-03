@@ -83,7 +83,7 @@ With no entry named, `odradek plan <snapshot>` prints an estate plan, one plan b
 
 With `--fixtures <directory>`, the plan asks an offline kill call about the proven zombie it names. The kill call is answered only from recorded judgment fixtures in that directory, one JSON file per judgment, each pairing a request built from the entry's proof with a response. A response is either a choice of quarantine, watch, or spare with a confidence and probabilities, or an abstention.
 
-An answer is trusted only when it is well formed and its confidence is at least 0.6. A trusted answer adds two verdict lines to the plan before the closing line. A quarantine verdict marks the plan ready for an operator to approve, and any other verdict leaves the plan unadvanced. An abstention, an answer under the threshold, a malformed answer, and no matching fixture all leave the plan exactly as it is written without fixtures. A verdict never approves or performs any part of the plan.
+An answer is trusted only when it is well formed and its confidence is at least 0.6. A trusted answer adds two verdict lines to the plan before the closing line. A quarantine verdict marks the plan ready for an operator to approve, and any other verdict leaves the plan unadvanced. An abstention, an answer under the threshold, and no matching fixture all leave the plan exactly as it is written without fixtures. A malformed fixture is different: a fixture file outside the recorded shape, such as a choice response with no confidence, is refused while the directory loads, even when it does not match the entry, and the command prints no plan and exits with status 2. A malformed answer handed back by any other judgment source the library is given leaves the plan exactly as it is written. A verdict never approves or performs any part of the plan.
 
 ```sh
 ./target/debug/odradek plan examples/snapshot.txt stale-2 --fixtures fixtures
@@ -114,7 +114,7 @@ The verdict reads the later snapshot's recorded facts alone and never its classi
 |---|---|
 | 0 | the document printed |
 | 2 | a refusal, an input that cannot be read or breaks the format, or a malformed invocation |
-| 1 | a reader ceiling or the digit limit was reached, or a document of 8192 bytes or more could not finish printing |
+| 1 | a reader ceiling or the digit limit was reached, an argument arrived as a list where a single entry identifier was expected (as in `odradek plan -- examples/snapshot.txt --`, after the snapshot is read), or a document of 8192 bytes or more could not finish printing |
 | 120 | a line could not be printed because its output stream was already gone |
 
 Documents print to the standard output and error lines to the standard error. Every command reads only the files it is handed and writes to no file.

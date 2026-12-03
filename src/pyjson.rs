@@ -51,7 +51,9 @@ pub enum Value {
     Bool(bool),
     /// An integer, held as its canonical decimal text.
     Int(String),
-    /// A JSON number that is not an integer.
+    /// A floating-point number, held as an `f64`: a JSON number
+    /// written with a fraction or an exponent, or the literals NaN,
+    /// Infinity, and -Infinity. Its value may be integral, as with 1.0.
     Float(f64),
     /// A JSON string, held as a Python string.
     Str(PyStr),
