@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="976" height="84" viewBox="0 0 976 84" role="img" aria-label="odradek plan refusal for half-1 in examples/snapshot.txt, captured from the first run">
+<title>odradek plan refusal for half-1 in examples/snapshot.txt, captured from the first run</title>
+<rect width="976" height="84" rx="8" fill="#161616" stroke="#3a3a3a" stroke-width="1"/>
+<rect width="976" height="8" rx="8" fill="#2a2a2a"/>
+<text font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" xml:space="preserve">
+<tspan x="16" y="32" fill="#7dce8a">$ ./target/debug/odradek plan examples/snapshot.txt half-1</tspan>
+<tspan x="16" y="52" fill="#e8e8e8">error: a plan for half-1 is refused, the entry is classified suspect, and a plan is written only for a proven zombie</tspan>
+</text>
+</svg>

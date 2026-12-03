@@ -26,3 +26,5 @@ Run them from the repository root after `cargo build`. To check one against its 
 ```
 
 The diff prints nothing when they match.
+
+A captured picture of the refused plan for half-1, the first run on the README, lives in [../docs/media/odradek-plan-half-1-light.svg](../docs/media/odradek-plan-half-1-light.svg), with a dark partner beside it.

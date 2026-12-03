@@ -47,6 +47,14 @@ cargo build --quiet
 error: a plan for half-1 is refused, the entry is classified suspect, and a plan is written only for a proven zombie
 ```
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/media/odradek-plan-half-1-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/media/odradek-plan-half-1-light.svg">
+    <img alt="odradek plan refusal for half-1 in examples/snapshot.txt, captured from the command above" src="docs/media/odradek-plan-half-1-light.svg" width="976">
+  </picture>
+</p>
+
 The refusal goes to the standard error and the exit status is 2. Asked for stale-1 instead, `./target/debug/odradek plan examples/snapshot.txt stale-1` prints the quarantine plan the quickstart below shows.
 
 ## Scope and boundaries
@@ -76,6 +84,7 @@ These tools sit beside odradek in the same fleet operations group. Each one read
 
 - [How odradek works](docs/README.md) covers the snapshot format, the three proof rules and the four classifications, the scan, plan, and observation documents, the kill call fixtures, and the exit codes.
 - [examples/](examples/README.md) lists the committed snapshots and fixtures and the output each command prints for them.
+- [docs/media/](docs/media/odradek-plan-half-1-light.svg) holds a captured run of the plan command shown above.
 - [CONTRACT.md](CONTRACT.md) is the specification every behaviour is held to.
 
 ## Install

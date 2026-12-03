@@ -4,6 +4,23 @@ Odradek answers one question about a recorded compute cluster. Which entries are
 
 [CONTRACT.md](../CONTRACT.md) is the specification. This page is a reader's guide to it, and where the two differ the contract wins.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="media/odradek-plan-half-1-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="media/odradek-plan-half-1-light.svg">
+    <img alt="odradek plan refusal for half-1 in examples/snapshot.txt, captured from the first run" src="media/odradek-plan-half-1-light.svg" width="976">
+  </picture>
+</p>
+
+## In this tree
+
+| Document | What it covers |
+|---|---|
+| This page | The snapshot format, the three proof rules and the four classifications, the scan, plan, and observation documents, the kill call fixtures, and the exit codes |
+| [../examples/README.md](../examples/README.md) | The committed snapshots and fixtures, and the output each command prints for them |
+| [media/odradek-plan-half-1-light.svg](media/odradek-plan-half-1-light.svg) | Captured output of `./target/debug/odradek plan examples/snapshot.txt half-1`, the first run |
+| [../CONTRACT.md](../CONTRACT.md) | The specification every behaviour is held to |
+
 ## The snapshot
 
 A snapshot records one cluster at one moment on one clock. It opens with a header line giving the snapshot time in whole seconds, followed by entry blocks in any order.
